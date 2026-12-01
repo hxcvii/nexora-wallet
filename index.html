@@ -3,102 +3,198 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexora Wallet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e13">
+<title>NEXORA — Wallet</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;background:#0b0e13;color:#f1f3f5;
-font-family:Arial,sans-serif;padding:24px;
-}
-.container{max-width:950px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{color:#d6b879;font-weight:bold;font-size:23px}
-.tag{color:#aaa;font-size:12px}
-.card{
-background:#151a22;border:1px solid #252c37;
-border-radius:18px;padding:24px;margin-top:22px;
-}
-.label{color:#929cab;font-size:12px}
-.balance{font-size:38px;font-weight:bold;margin:15px 0}
-.green{color:#58d39b}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.asset{background:#1b222d;border-radius:14px;padding:18px}
-.asset h3{margin:0 0 12px}
-button{
-background:#d6b879;border:0;border-radius:12px;
-padding:14px;color:#171717;font-weight:bold;
-width:100%;margin-top:20px;cursor:pointer
-}
-table{width:100%;border-collapse:collapse}
-td{padding:14px 5px;border-bottom:1px solid #29313b}
-footer{color:#929cab;font-size:12px;margin-top:25px}
-@media(max-width:600px){
-body{padding:14px}
-.grid{grid-template-columns:1fr}
-.balance{font-size:30px}
-}
+body{margin:0;padding:22px;background:#0b0e13;color:#f1f3f5;font-family:Arial,sans-serif}
+main{max-width:900px;margin:auto}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{margin:10px 0 25px}
+.logo{color:#d6b879;font-size:25px;font-weight:bold;letter-spacing:2px}
+.card{background:#151a22;border:1px solid #29313b;border-radius:17px;padding:22px;margin:17px 0}
+.label,.muted{color:#929cab;font-size:12px}
+.balance{font-size:38px;font-weight:bold;margin:13px 0}
+button,select{border-radius:10px;padding:13px 16px;font-weight:bold}
+button{background:#d6b879;color:#171717;border:0;cursor:pointer}
+button:disabled,select:disabled{opacity:.5}
+select{background:#1b222d;color:white;border:1px solid #29313b}
+.address{overflow-wrap:anywhere;font-family:monospace;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.asset{background:#1b222d;border-radius:12px;padding:17px}
+.status{font-size:13px;color:#929cab;line-height:1.6}
+.green{color:#65c99b}
+footer{color:#929cab;font-size:12px;line-height:1.8;margin:25px 0}
+@media(max-width:550px){body{padding:13px}.grid{grid-template-columns:1fr}.balance{font-size:30px}}
 </style>
 </head>
 <body>
-<div class="container">
+<main>
 <header>
-<div class="logo">◆ NEXORA</div>
-<div class="tag">WALLET DASHBOARD</div>
+ <div class="logo">◆ NEXORA</div>
+ <div class="muted">NON-CUSTODIAL WALLET</div>
 </header>
 
-<div class="card">
-<div class="label">TOTAL PORTFOLIO</div>
-<div class="balance">$24,850.64</div>
-<div class="green">+8.42% this month</div>
-</div>
+<section class="card">
+ <div class="row">
+  <div>
+   <div class="label">WALLET BALANCE</div>
+   <div class="balance" id="balance">—</div>
+   <div class="muted" id="balanceInfo">Connect your wallet to begin</div>
+  </div>
+  <button id="connect">Connect wallet</button>
+ </div>
+ <p class="status" id="status">Not connected</p>
+</section>
 
-<div class="card">
-<h3>Multi-chain overview</h3>
-<div class="grid">
-<div class="asset">
-<h3>Ξ Ethereum</h3>
-<div>$12,450.00</div>
-<div class="tag">Ethereum</div>
-</div>
-<div class="asset">
-<h3>◆ BNB</h3>
-<div>$7,200.00</div>
-<div class="tag">BNB Chain</div>
-</div>
-<div class="asset">
-<h3>⬡ Polygon</h3>
-<div>$3,100.00</div>
-<div class="tag">Polygon</div>
-</div>
-<div class="asset">
-<h3>◈ Arbitrum</h3>
-<div>$2,100.64</div>
-<div class="tag">Arbitrum</div>
-</div>
-</div>
-</div>
+<section class="card">
+ <div class="row">
+  <div>
+   <h3>Wallet address</h3>
+   <div class="address" id="address">—</div>
+  </div>
+  <button id="copy" disabled>Copy</button>
+ </div>
+ <hr style="border-color:#29313b;margin:22px 0">
+ <div class="row">
+  <div>
+   <div class="label">NETWORK</div>
+   <h3 id="network">Not connected</h3>
+  </div>
+  <select id="networks" disabled>
+   <option value="0x1">Ethereum</option>
+   <option value="0x38">BNB Chain</option>
+   <option value="0x89">Polygon</option>
+   <option value="0xa4b1">Arbitrum</option>
+   <option value="0xa">Optimism</option>
+  </select>
+ </div>
+</section>
 
-<div class="card">
-<h3>Recent activity</h3>
-<table>
-<tr><td>ETH</td><td>Received</td><td class="green">+$500</td></tr>
-<tr><td>USDT</td><td>Sent</td><td>-$120</td></tr>
-<tr><td>BNB</td><td>Received</td><td class="green">+$80</td></tr>
-</table>
-</div>
+<section class="card">
+ <h3>Supported networks</h3>
+ <div class="grid">
+  <div class="asset">Ξ Ethereum <p class="muted">ETH Mainnet</p></div>
+  <div class="asset">◆ BNB Chain <p class="muted">BNB Mainnet</p></div>
+  <div class="asset">⬡ Polygon <p class="muted">POL Mainnet</p></div>
+  <div class="asset">◈ Arbitrum <p class="muted">ETH Layer 2</p></div>
+  <div class="asset">◉ Optimism <p class="muted">ETH Layer 2</p></div>
+ </div>
+</section>
 
-<div class="card">
-<h3>Wallet connection</h3>
-<p class="tag">Interactive wallet features are disabled in this demo.</p>
-<button onclick="alert('Educational demo only. No wallet is connected.')">
-Demo only
-</button>
-</div>
+<section class="card">
+ <h3>Recent activity</h3>
+ <p class="muted">Transaction history will be added in a later update.</p>
+</section>
 
-<footer>
-Educational demonstration · All balances are fictional.
-</footer>
-</div>
+<section class="card">
+ <h3>Security</h3>
+ <p class="status">NEXORA only reads your public wallet address and public blockchain balance. It never asks for your recovery phrase or private key. No transaction signing or transfer feature is enabled.</p>
+</section>
+
+<footer>Read-only wallet connection · Never share your Secret Recovery Phrase.</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const chains={
+ '0x1':['Ethereum','ETH'],
+ '0x38':['BNB Chain','BNB'],
+ '0x89':['Polygon','POL'],
+ '0xa4b1':['Arbitrum','ETH'],
+ '0xa':['Optimism','ETH']
+};
+let account=null;
+let provider=null;
+let chainId=null;
+
+function message(text,error=false){
+ $('status').textContent=text;
+ $('status').style.color=error?'#e58b8b':'#929cab';
+}
+function amount(hex){
+ const n=BigInt(hex);
+ const whole=n/1000000000000000000n;
+ const fraction=(n%1000000000000000000n).toString().padStart(18,'0').slice(0,6).replace(/0+$/,'');
+ return whole.toLocaleString('en-US')+(fraction?'.'+fraction:'');
+}
+async function refresh(){
+ if(!account||!provider)return;
+ try{
+  const [bal,chain]=await Promise.all([
+   provider.request({method:'eth_getBalance',params:[account,'latest']}),
+   provider.request({method:'eth_chainId'})
+  ]);
+  chainId=chain;
+  const info=chains[chainId];
+  $('balance').textContent=amount(bal)+' '+(info?info[1]:'');
+  $('balanceInfo').textContent='Live native asset balance';
+  $('network').textContent=info?info[0]:'Unsupported network';
+  if(info)$('networks').value=chainId;
+ }catch(e){message('Unable to read wallet data.',true)}
+}
+async function connect(){
+ if(!window.ethereum){
+  message('No wallet detected. Open this page in MetaMask browser or install MetaMask.',true);
+  return;
+ }
+ provider=window.ethereum;
+ $('connect').disabled=true;
+ try{
+  const accounts=await provider.request({method:'eth_requestAccounts'});
+  if(!accounts.length)return;
+  account=accounts[0];
+  $('address').textContent=account;
+  $('copy').disabled=false;
+  $('networks').disabled=false;
+  $('connect').textContent='Connected';
+  message('Wallet connected successfully.');
+  await refresh();
+ }catch(e){
+  message(e.code===4001?'Connection rejected.':'Connection failed.',true);
+ }finally{$('connect').disabled=false}
+}
+$('connect').addEventListener('click',connect);
+$('copy').addEventListener('click',async()=>{
+ if(!account)return;
+ try{await navigator.clipboard.writeText(account);message('Address copied.')}
+ catch(e){message('Copy failed.')}
+});
+$('networks').addEventListener('change',async e=>{
+ if(!provider)return;
+ try{
+  await provider.request({
+   method:'wallet_switchEthereumChain',
+   params:[{chainId:e.target.value}]
+  });
+  await refresh();
+  message('Network changed.');
+ }catch(err){
+  message(err.code===4001?'Network change rejected.':'Could not switch network. Check your wallet settings.',true);
+  await refresh();
+ }
+});
+if(window.ethereum){
+ window.ethereum.on?.('accountsChanged',accounts=>{
+  if(!accounts.length){
+   account=null;
+   $('address').textContent='—';
+   $('balance').textContent='—';
+   $('balanceInfo').textContent='Connect your wallet to begin';
+   $('network').textContent='Not connected';
+   $('copy').disabled=true;
+   $('networks').disabled=true;
+   $('connect').textContent='Connect wallet';
+   message('Wallet disconnected.');
+  }else{
+   account=accounts[0];
+   $('address').textContent=account;
+   refresh();
+  }
+ });
+ window.ethereum.on?.('chainChanged',()=>refresh());
+}
+</script>
 </body>
 </html>
