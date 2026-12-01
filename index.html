@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora Wallet</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#0b0e13;color:#f1f3f5;
+font-family:Arial,sans-serif;padding:24px;
+}
+.container{max-width:950px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{color:#d6b879;font-weight:bold;font-size:23px}
+.tag{color:#aaa;font-size:12px}
+.card{
+background:#151a22;border:1px solid #252c37;
+border-radius:18px;padding:24px;margin-top:22px;
+}
+.label{color:#929cab;font-size:12px}
+.balance{font-size:38px;font-weight:bold;margin:15px 0}
+.green{color:#58d39b}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.asset{background:#1b222d;border-radius:14px;padding:18px}
+.asset h3{margin:0 0 12px}
+button{
+background:#d6b879;border:0;border-radius:12px;
+padding:14px;color:#171717;font-weight:bold;
+width:100%;margin-top:20px;cursor:pointer
+}
+table{width:100%;border-collapse:collapse}
+td{padding:14px 5px;border-bottom:1px solid #29313b}
+footer{color:#929cab;font-size:12px;margin-top:25px}
+@media(max-width:600px){
+body{padding:14px}
+.grid{grid-template-columns:1fr}
+.balance{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">◆ NEXORA</div>
+<div class="tag">WALLET DASHBOARD</div>
+</header>
+
+<div class="card">
+<div class="label">TOTAL PORTFOLIO</div>
+<div class="balance">$24,850.64</div>
+<div class="green">+8.42% this month</div>
+</div>
+
+<div class="card">
+<h3>Multi-chain overview</h3>
+<div class="grid">
+<div class="asset">
+<h3>Ξ Ethereum</h3>
+<div>$12,450.00</div>
+<div class="tag">Ethereum</div>
+</div>
+<div class="asset">
+<h3>◆ BNB</h3>
+<div>$7,200.00</div>
+<div class="tag">BNB Chain</div>
+</div>
+<div class="asset">
+<h3>⬡ Polygon</h3>
+<div>$3,100.00</div>
+<div class="tag">Polygon</div>
+</div>
+<div class="asset">
+<h3>◈ Arbitrum</h3>
+<div>$2,100.64</div>
+<div class="tag">Arbitrum</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Recent activity</h3>
+<table>
+<tr><td>ETH</td><td>Received</td><td class="green">+$500</td></tr>
+<tr><td>USDT</td><td>Sent</td><td>-$120</td></tr>
+<tr><td>BNB</td><td>Received</td><td class="green">+$80</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>Wallet connection</h3>
+<p class="tag">Interactive wallet features are disabled in this demo.</p>
+<button onclick="alert('Educational demo only. No wallet is connected.')">
+Demo only
+</button>
+</div>
+
+<footer>
+Educational demonstration · All balances are fictional.
+</footer>
+</div>
+</body>
+</html>
